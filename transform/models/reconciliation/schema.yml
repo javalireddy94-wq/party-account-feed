@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: recon_exceptions
+    description: "Legacy customer system vs Customer Master differences to fix or sign off before cutover."
+    columns:
+      - name: check_name
+        tests: [not_null]
+      - name: severity
+        tests:
+          - accepted_values: {arguments: {values: ['HIGH', 'MEDIUM', 'LOW']}}
+  - name: recon_control_totals
+    description: "Side-by-side control totals for the cutover sign-off."

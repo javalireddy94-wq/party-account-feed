@@ -1,0 +1,8 @@
+party_account_feed:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Same file pipeline/load_raw.py writes to. Run dbt from the repo root.
+      path: party_feed.duckdb
+      threads: 4

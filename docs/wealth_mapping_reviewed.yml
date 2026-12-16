@@ -1,0 +1,35 @@
+# ANSWER KEY: what mappings/wealth.yml should look like after a person reviews the draft.
+# Compare it with the draft that suggest_mapping.py writes for you.
+# Lines marked "reviewer" were missing or fixed by hand in the offline draft.
+
+source_system: WEALTH
+approved: true
+approved_by: "Data Governance (demo)"
+
+columns:
+  source_customer_id: "ClientID"
+  full_name: "Client Name"
+  address_line_1: "Residential Address"
+  city: "City/Town"
+  state: "State/Province"
+  postal_code: "ZIP"
+  tax_id: "SSN/EIN"
+  customer_status: "Client Status"
+  account_number: "Portfolio No"          # reviewer: required, offline matching missed this
+  product_id: "Prod Cd"
+  sub_product_id: "Sub Prod Cd"
+  product_description: "Product Desc"
+  account_status: "Portfolio Status"      # reviewer
+  relationship_role: "Ownership Type"
+  modified_date: "Last Maint Date"        # reviewer: required, offline matching missed this
+
+defaults:
+  party_type: INDIVIDUAL                  # no customer type column; wealth clients here are people
+
+date_formats:
+  modified_date: "%Y-%m-%d %H:%M:%S"
+
+value_maps:
+  customer_status:   {"ACTIVE": "ACTIVE", "INACTIVE": "INACTIVE"}
+  account_status:    {"OPEN": "ACTIVE", "CLOSED": "INACTIVE"}
+  relationship_role: {"OWNER": "PRIMARY", "JOINT OWNER": "JOINT"}

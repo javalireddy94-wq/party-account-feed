@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: dq_exceptions
+    description: "Records and parties a data steward should review. Tax IDs are masked."
+    columns:
+      - name: check_name
+        tests: [not_null]
+      - name: severity
+        tests:
+          - accepted_values: {arguments: {values: ['HIGH', 'MEDIUM', 'LOW']}}

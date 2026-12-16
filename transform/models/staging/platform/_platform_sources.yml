@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: platform
+    schema: raw
+    description: "Customer platform feeds, loaded as-is by pipeline/load_raw.py"
+    tables:
+      - name: legacy_customer
+        description: "Legacy customer system: final full extract, one row per legacy customer (LGCY_ID)"
+      - name: legacy_account_rel
+        description: "Legacy customer system: customer-to-account relationships"
+      - name: cm_client
+        description: "Customer Master: full load of clients (CUSTOMER_ID)"
+      - name: cm_client_cdc
+        description: "Customer Master: change data capture after the full load (OP_CD I/U/D, after-images)"
+      - name: cm_address
+        description: "Customer Master: addresses by type with effective dates"
+      - name: cm_relationship
+        description: "Customer Master: customer-to-account roles with effective dates"
+      - name: cm_xref
+        description: "Customer Master: crosswalk from legacy ID to Customer ID (EXISTING, MERGED, SPLIT, NEW)"

@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: party
+    description: "One row per customer per source system. Newest non-blank value wins for each attribute."
+    columns:
+      - name: party_id
+        description: "Source system + the customer ID that source sends (customer platform: the new Customer ID)."
+        tests: [unique, not_null]
+      - name: source_customer_id
+        tests: [not_null]
+      - name: legacy_customer_id
+        description: "Legacy customer ID(s) from the crosswalk. Only filled for the customer platform."
+      - name: party_type
+        tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['INDIVIDUAL', 'BUSINESS']}}
+      - name: party_name
+        tests: [not_null]
+      - name: tax_id
+        description: "Warn only: a blank tax ID is a data quality issue (see dq_exceptions), not a reason to stop the feed."
+        tests:
+          - not_null:
+              config: {severity: warn}
+      - name: party_status
+        tests:
+          - accepted_values: {arguments: {values: ['ACTIVE', 'INACTIVE']}}
+
+  - name: account
+    description: "One row per account (source system + account number)."
+    columns:
+      - name: account_key
+        tests: [unique, not_null]
+      - name: account_status
+        description: "Warn only: a status code nobody has mapped yet is reported in dq_exceptions."
+        tests:
+          - not_null:
+              config: {severity: warn}
+          - accepted_values: {arguments: {values: ['ACTIVE', 'INACTIVE']}}
+
+  - name: party_account
+    description: "Which party is related to which account, and in what role."
+    columns:
+      - name: party_account_key
+        tests: [unique, not_null]
+      - name: party_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('party'), field: party_id}}
+      - name: account_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('account'), field: account_key}}
+      - name: relationship_role
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PRIMARY', 'JOINT', 'TRUSTEE', 'GUARANTOR', 'POWER_OF_ATTORNEY', 'AUTHORIZED_USER', 'BENEFICIARY']
+      - name: is_primary_party
+        tests:
+          - accepted_values: {arguments: {values: ['Y', 'N']}}
+
+  - name: party_xref
+    description: "Parties with the same tax ID in different records or systems. Not merged; for analyst review."
+    columns:
+      - name: party_id
+        tests:
+          - unique
+          - relationships: {arguments: {to: ref('party'), field: party_id}}
+      - name: review_hint
+        tests:
+          - accepted_values: {arguments: {values: ['SAME_PERSON_LIKELY', 'DIFFERENT_NAMES', 'SAME_SOURCE_DUPLICATE']}}

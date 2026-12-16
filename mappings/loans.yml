@@ -1,0 +1,35 @@
+# Mapping for LOANS (mortgage, auto, HELOC, commercial real estate).
+# Loans sends only its own party_ref as the customer ID.
+
+source_system: LOANS
+approved: true
+approved_by: Data Governance (demo)
+
+columns:
+  source_customer_id: party_ref
+  party_type: borrower_type
+  full_name: borrower_name
+  address_line_1: addr1
+  city: town
+  state: state_cd
+  postal_code: zip5
+  tax_id: tin
+  customer_status: is_active
+  account_number: loan_id
+  product_id: product
+  sub_product_id: subproduct
+  product_description: product_desc
+  account_status: loan_status
+  relationship_role: borrower_role
+  open_date: origination_date
+  modified_date: modified_ts
+
+date_formats:
+  open_date: "%Y-%m-%d %H:%M:%S"
+  modified_date: "%Y-%m-%d %H:%M:%S"
+
+value_maps:
+  party_type:        {"INDIVIDUAL": "INDIVIDUAL", "BUSINESS": "BUSINESS"}
+  customer_status:   {"1": "ACTIVE", "0": "INACTIVE"}
+  account_status:    {"CURRENT": "ACTIVE", "DELINQUENT": "ACTIVE", "PAID_OFF": "INACTIVE"}
+  relationship_role: {"BORROWER": "PRIMARY", "CO-BORROWER": "JOINT", "GUARANTOR": "GUARANTOR"}

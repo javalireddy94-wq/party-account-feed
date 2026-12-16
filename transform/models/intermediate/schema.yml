@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_source_records
+    description: "Every approved source in the standard layout (generated UNION ALL of the stg_ views)."
+    columns:
+      - name: source_system
+        tests: [not_null]
+      - name: party_type
+        tests:
+          - accepted_values: {arguments: {values: ['INDIVIDUAL', 'BUSINESS']}}
+      - name: customer_status
+        tests:
+          - accepted_values: {arguments: {values: ['ACTIVE', 'INACTIVE']}}
+      - name: account_status
+        tests:
+          - accepted_values: {arguments: {values: ['ACTIVE', 'INACTIVE']}}
+      - name: relationship_role
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['PRIMARY', 'JOINT', 'TRUSTEE', 'GUARANTOR', 'POWER_OF_ATTORNEY', 'AUTHORIZED_USER', 'BENEFICIARY']
+
+  - name: int_records_latest
+    description: "Newest version of each source record (daily snapshots collapsed)."
+
+  - name: int_records_resolved
+    description: "Each record with its party key (source system + source customer ID) and account key."
+    columns:
+      - name: party_key_status
+        tests:
+          - accepted_values: {arguments: {values: ['KEYED', 'MISSING_SOURCE_ID']}}

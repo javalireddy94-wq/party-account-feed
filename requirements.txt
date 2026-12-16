@@ -1,0 +1,9 @@
+# Works on Python 3.9 and newer (pip picks versions that fit your Python).
+dbt-duckdb>=1.8
+duckdb>=1.0
+pandas>=2.0
+openpyxl>=3.1
+Faker>=25.0
+PyYAML>=6.0
+streamlit>=1.30
+anthropic>=0.125   # only needed for the LLM mapping helper (suggest_mapping.py)

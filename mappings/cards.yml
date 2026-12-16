@@ -1,0 +1,37 @@
+# Mapping for CARDS (credit cards).
+# Cards sends only its own Customer Number as the customer ID.
+# Cards has no customer type column, so every row defaults to INDIVIDUAL.
+# Cards splits the name into First Name / Last Name; full_name is built from them.
+
+source_system: CARDS
+approved: true
+approved_by: Data Governance (demo)
+
+columns:
+  source_customer_id: Customer Number
+  first_name: First Name
+  last_name: Last Name
+  address_line_1: Street Address
+  city: City
+  state: State
+  postal_code: Postal Code
+  tax_id: Tax ID
+  customer_status: Active Flag
+  account_number: Card Account
+  product_id: Product Code
+  sub_product_id: Sub Product Code
+  product_description: Product Name
+  account_status: Account Status
+  relationship_role: Role
+  modified_date: Last Updated
+
+defaults:
+  party_type: INDIVIDUAL
+
+date_formats:
+  modified_date: "%Y-%m-%d %H:%M:%S"
+
+value_maps:
+  customer_status:   {"Y": "ACTIVE", "N": "INACTIVE"}
+  account_status:    {"OPEN": "ACTIVE", "CLOSED": "INACTIVE"}
+  relationship_role: {"PRIMARY": "PRIMARY", "AUTHORIZED USER": "AUTHORIZED_USER"}
