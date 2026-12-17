@@ -16,6 +16,10 @@ The project covers both problems end to end with synthetic data:
    a crosswalk handles existing, merged, split and new customers, CDC files keep the new system in
    sync, and a reconciliation report shows what has to be fixed before sign-off.
 
+> **SQL Server version:** the same pipeline is also built in plain T-SQL (tables, views, stored
+> procedures, `BULK INSERT`, `bcp`, an optional SQL Agent job) in [`sqlserver/`](sqlserver/README.md),
+> with Docker run steps for a Mac. Its feed files match this version byte for byte.
+
 > **All data is synthetic** (Python + Faker). Every SSN and tax ID starts with `000`, which is never
 > issued. System names, file layouts and the feed layout are generic and made up for this project.
 

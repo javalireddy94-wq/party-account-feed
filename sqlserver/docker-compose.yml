@@ -1,0 +1,31 @@
+# Local SQL Server 2022 for the party & account feed.
+#
+#   docker compose -f sqlserver/docker-compose.yml up -d      start it
+#   docker compose -f sqlserver/docker-compose.yml down       stop it (the database is kept in a volume)
+#
+# Folders shared with the container (the same idea as the shares in a bank):
+#   sqlserver/landing  -> /landing   inbound drop folder (the NAS share source systems write to)
+#   sqlserver/output   -> /output    outbound folder (where the feed for the monitoring platform goes)
+#   sqlserver          -> /work      the scripts
+#
+# The password is for this local container only. Never reuse it anywhere real.
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64          # SQL Server only ships for Intel; Apple Silicon Macs run it with Rosetta
+    container_name: partyfeed-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "PartyFeed_Local_2026!"
+      MSSQL_AGENT_ENABLED: "true"
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./landing:/landing:ro
+      - ./output:/output
+      - ./:/work:ro
+      - partyfeed-data:/var/opt/mssql
+
+volumes:
+  partyfeed-data:
