@@ -16,3 +16,7 @@ venv/
 
 # Secrets
 .env
+
+# SQL Server version: files written by run_pipeline.sh
+sqlserver/output/*
+!sqlserver/output/.gitkeep
